@@ -4,135 +4,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Mystery Muse | Echoes of Sarepia</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=Nunito:wght@400;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
+
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --green: #234f39;
+  --red: #ac3542;
+  --cream: #fff8e7;
+  --gold: #e6c178;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: url("background.webp") center center / cover no-repeat fixed;
-  color: #fff4df;
-  font-family: Georgia, serif;
+  background-color: #c3def3;
+  background-image: url("background.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--green);
+  font-family: "Nunito", Arial, sans-serif;
   text-align: center;
 }
 
 main {
   position: relative;
-  z-index: 1;
-  max-width: 700px;
+  z-index: 2;
+  min-height: 100vh;
+  max-width: 850px;
   margin: auto;
-  padding: 60px 20px;
+  padding: 35px 20px;
 }
 
-h1 {
-  font-size: clamp(40px, 8vw, 70px);
-  font-style: italic;
-  font-weight: normal;
-  margin: 15px 0;
-}
-
-h2 {
-  font-weight: normal;
-}
+/* HEADER */
 
 .subtitle {
-  letter-spacing: 4px;
-  font-size: 13px;
+  display: inline-block;
+  background: var(--green);
+  color: var(--cream);
+  padding: 8px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
-.tree {
-  font-size: 140px;
-  margin: 20px auto 0;
-  filter: drop-shadow(0 0 25px #e5c27c55);
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(48px, 8vw, 85px);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--cream);
+  margin: 8px 0;
+  text-shadow:
+    2px 3px 0 #234f39,
+    0 4px 15px #183e2b80;
 }
 
-/* Christmas present */
+.event-subtitle {
+  color: var(--cream);
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-shadow: 1px 2px 5px #183e2b;
+}
+
+h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* WELCOME */
+
+#welcome {
+  margin-top: clamp(65px, 12vh, 150px);
+  padding: 12px;
+}
+
+#welcome h2,
+#welcome p {
+  text-shadow:
+    0 0 8px white,
+    0 0 12px white,
+    0 0 18px #fff8e7;
+}
+
+#welcome h2 {
+  color: var(--green);
+}
+
+#welcome p {
+  font-weight: 700;
+}
+
+/* PRESENT */
 
 .gift {
   position: relative;
-  width: 190px;
-  height: 170px;
-  margin: 40px auto 25px;
-  cursor: pointer;
-  background: none;
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin: 35px auto 15px;
+  background: transparent;
   border: none;
-  transition: transform 0.3s;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
   -webkit-tap-highlight-color: transparent;
 }
 
 .gift:hover {
-  transform: translateY(-8px);
+  filter: brightness(1.08);
 }
+
+.gift:focus-visible {
+  outline: 3px dashed var(--green);
+  outline-offset: 12px;
+  border-radius: 15px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.gift-shadow {
+  position: absolute;
+  bottom: -8px;
+  left: 10%;
+  width: 80%;
+  height: 20px;
+  background: #244c4933;
+  border-radius: 50%;
+  filter: blur(5px);
+}
+
+/* PRESENT BOX */
 
 .box {
   position: absolute;
   bottom: 0;
-  width: 100%;
-  height: 120px;
-  background: #a83e48;
-  border-radius: 5px;
-  box-shadow: 0 12px 30px #0005;
+  left: 6px;
+  width: 208px;
+  height: 145px;
+  background-color: #b83744;
+  background-image:
+    radial-gradient(#f8dfb8 2px, transparent 2.5px),
+    radial-gradient(#f8dfb8 2px, transparent 2.5px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  border: 3px solid #7e2733;
+  border-radius: 6px 6px 12px 12px;
+  box-shadow:
+    inset -15px -9px 0 #812b3644,
+    inset 5px 0 0 #ffffff18;
   overflow: hidden;
 }
 
+/* GREEN RIBBON */
+
 .ribbon {
   position: absolute;
-  width: 34px;
+  top: 0;
+  left: calc(50% - 22px);
+  width: 44px;
   height: 100%;
-  background: #e8c78a;
-  left: calc(50% - 17px);
+  background: linear-gradient(
+    90deg,
+    #214b35,
+    #497b4e,
+    #315c3c
+  );
+  border-left: 2px solid #d5bd79;
+  border-right: 2px solid #d5bd79;
 }
+
+/* PRESENT LID */
 
 .lid {
   position: absolute;
-  width: 210px;
-  height: 35px;
-  top: 30px;
-  left: -10px;
-  background: #c45a63;
-  border-radius: 5px;
-  z-index: 2;
-  transition: transform 1s, opacity 1s;
+  top: 55px;
+  left: -3px;
+  width: 226px;
+  height: 38px;
+  background: #ce4a54;
+  border: 3px solid #7e2733;
+  border-radius: 6px;
+  box-shadow: inset 0 -7px 0 #942b3533;
+  z-index: 4;
+  transition: transform 1s ease, opacity 1s ease;
 }
 
-.lid::before {
-  content: "🎀";
+.lid-ribbon {
   position: absolute;
-  font-size: 54px;
-  top: -46px;
+  top: 0;
+  left: calc(50% - 23px);
+  width: 46px;
+  height: 100%;
+  background: #416f45;
+  border-left: 2px solid #d5bd79;
+  border-right: 2px solid #d5bd79;
+}
+
+/* ILLUSTRATED BOW */
+
+.bow-left,
+.bow-right {
+  position: absolute;
+  top: -42px;
+  width: 72px;
+  height: 44px;
+  background: #497b4e;
+  border: 3px solid #234f39;
+  box-shadow: inset 0 -8px 0 #234f3944;
+}
+
+.bow-left {
+  right: 50%;
+  border-radius: 50% 55% 15% 50%;
+  transform: rotate(18deg);
+}
+
+.bow-right {
   left: 50%;
-  transform: translateX(-50%);
+  border-radius: 55% 50% 50% 15%;
+  transform: rotate(-18deg);
+}
+
+.bow-knot {
+  position: absolute;
+  left: calc(50% - 17px);
+  top: -19px;
+  width: 34px;
+  height: 27px;
+  border-radius: 9px;
+  background: #5f8c50;
+  border: 3px solid #234f39;
+  z-index: 5;
+}
+
+.bow-tail-left,
+.bow-tail-right {
+  position: absolute;
+  top: -2px;
+  width: 30px;
+  height: 65px;
+  background: #497b4e;
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%,
+    50% 80%, 0 100%
+  );
+  z-index: 2;
+}
+
+.bow-tail-left {
+  left: 70px;
+  transform: rotate(25deg);
+}
+
+.bow-tail-right {
+  right: 70px;
+  transform: rotate(-25deg);
+}
+
+/* PERSONALISED GIFT TAG */
+
+.gift-tag {
+  position: absolute;
+  top: 120px;
+  right: -22px;
+  width: 105px;
+  min-height: 55px;
+  padding: 8px;
+  background: #fff2d4;
+  color: #674c32;
+  border: 2px solid #c3a16b;
+  border-radius: 4px;
+  font-family: "Caveat", cursive;
+  font-size: 17px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  transform: rotate(12deg);
+  box-shadow: 2px 4px 5px #0002;
+  z-index: 6;
+}
+
+.gift-tag small {
+  display: block;
+  font-size: 12px;
+}
+
+/* UNWRAPPING ANIMATION */
+
+.gift.opened {
+  animation: none;
+  pointer-events: none;
+  cursor: default;
 }
 
 .gift.opened .lid {
-  transform: translateY(-100px) rotate(-25deg);
+  transform: translate(-45px, -150px) rotate(-30deg);
   opacity: 0;
 }
 
+.gift.opened .gift-tag {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
 .gift.opened .box {
-  animation: glow 1s forwards;
+  animation: unwrap 1.15s forwards;
 }
 
-@keyframes glow {
-  50% { box-shadow: 0 0 80px #fff3b0; }
-  100% { opacity: 0; }
+.gift.opened .gift-shadow {
+  opacity: 0;
+  transition: opacity 1s;
 }
 
-/* Artwork reveal */
+@keyframes unwrap {
+  30% {
+    transform: scale(1.08);
+    box-shadow: 0 0 70px 35px #fff0ac;
+  }
+
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #fff4b5;
+  text-shadow: 0 0 10px #fff2b5;
+  font-size: 25px;
+  pointer-events: none;
+  animation: sparkle-burst 1.2s forwards;
+  z-index: 10;
+}
+
+@keyframes sparkle-burst {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    opacity: 0;
+  }
+}
+
+#instruction {
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+/* ARTWORK REVEAL */
 
 #reveal {
   display: none;
-  background: #f5edda;
-  color: #344d39;
+  margin: 55px auto 20px;
   padding: 30px;
-  border: 2px solid #d9c69d;
-  border-radius: 16px;
-  margin-top: 30px;
+  max-width: 680px;
+  background: var(--cream);
+  border: 3px solid var(--green);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 5px #e6c178,
+    0 12px 35px #183e2b35;
 }
 
 #reveal.visible {
@@ -140,59 +401,180 @@ h2 {
   animation: appear 1s ease;
 }
 
-.artwork {
-  max-width: 100%;
-  border-radius: 8px;
-}
-
-.placeholder {
-  padding: 60px 15px;
-  background: #dce3cf;
-  border-radius: 8px;
-  font-size: 24px;
-}
-
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(25px) scale(0.97);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Falling snow */
+.reveal-label {
+  color: var(--green);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 27px;
+  margin-bottom: 0;
+}
+
+#artist {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(35px, 7vw, 60px);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--red);
+  overflow-wrap: anywhere;
+  margin: 0 0 25px;
+}
+
+.artwork {
+  display: block;
+  max-width: 100%;
+  max-height: 650px;
+  width: auto;
+  height: auto;
+  margin: auto;
+  border-radius: 8px;
+  border: 2px solid #dcc99d;
+}
+
+.placeholder {
+  background: #e1eadb;
+  border: 2px dashed #9aac91;
+  border-radius: 8px;
+  padding: 70px 15px;
+  font-size: 22px;
+  color: var(--green);
+}
+
+/* PERSONAL CHRISTMAS CARD */
+
+#letter {
+  position: relative;
+  background: #fffdf5;
+  border: 1px solid #d9c69c;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px #49391f12;
+  margin: 30px 0 10px;
+  padding: 25px 20px;
+  overflow-wrap: anywhere;
+}
+
+#letter[hidden] {
+  display: none;
+}
+
+.letter-decoration {
+  font-size: 24px;
+}
+
+.letter-title {
+  color: var(--green);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 8px 0 15px;
+}
+
+#message {
+  font-family: "Caveat", cursive;
+  font-size: 25px;
+  line-height: 1.5;
+  color: #564331;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+
+#signature {
+  font-family: "Caveat", cursive;
+  font-size: 23px;
+  color: var(--red);
+  text-align: right;
+  margin: 20px 0 0;
+}
+
+.thank-you {
+  font-size: 13px;
+  color: #59715a;
+  margin-top: 25px;
+}
+
+/* FALLING SNOW */
 
 .snowflake {
   position: fixed;
-  top: -20px;
+  top: -30px;
   color: white;
   pointer-events: none;
+  z-index: 1;
+  text-shadow: 0 0 8px #ffffff88;
   animation: snowfall linear infinite;
 }
 
 @keyframes snowfall {
-  to { transform: translateY(110vh) rotate(180deg); }
+  to {
+    transform: translateY(110vh) rotate(180deg);
+  }
 }
 
 footer {
-  font-size: 13px;
-  opacity: 0.7;
   margin-top: 40px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--green);
+  text-shadow: 0 0 5px white;
 }
 
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+
+  main {
+    padding: 25px 15px;
+  }
+
+  body {
+    background-position: center 40%;
+  }
+
+  #welcome {
+    margin-top: 65px;
+  }
+
+  #welcome h2 {
+    font-size: 30px;
+  }
+
+  #reveal {
+    padding: 20px 15px;
+    margin-top: 35px;
+  }
+
+  #message {
+    font-size: 22px;
+  }
+}
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }
 
-  .snowflake {
+  .snowflake,
+  .sparkle {
     display: none;
   }
 }
+
 </style>
 </head>
 
@@ -201,80 +583,183 @@ footer {
 <main>
 
   <p class="subtitle">Echoes of Sarepia</p>
+
   <h1>Mystery Muse</h1>
-  <p>Christmas Art Exchange 2026</p>
+
+  <p class="event-subtitle">
+    Christmas Art Exchange 2026
+  </p>
 
   <section id="welcome">
-    <h2>Merry Christmas, <span id="recipient"></span>!</h2>
-    <p>A special gift awaits you beneath the tree.</p>
 
-    <button class="gift" id="gift" onclick="openGift()"
-      aria-label="Unwrap your Christmas gift">
+    <h2>
+      Merry Christmas, <span id="recipient"></span>!
+    </h2>
+
+    <p>A special gift is waiting just for you.</p>
+
+    <button
+      class="gift"
+      id="gift"
+      onclick="openGift()"
+      aria-label="Unwrap your Christmas gift"
+    >
+
+      <div class="gift-shadow"></div>
+
       <div class="box">
         <div class="ribbon"></div>
       </div>
-      <div class="lid"></div>
+
+      <div class="lid">
+        <div class="lid-ribbon"></div>
+        <div class="bow-left"></div>
+        <div class="bow-right"></div>
+        <div class="bow-tail-left"></div>
+        <div class="bow-tail-right"></div>
+        <div class="bow-knot"></div>
+      </div>
+
+      <div class="gift-tag">
+        <small>To:</small>
+        <span id="tag-name"></span>
+      </div>
+
     </button>
 
-    <p id="instruction">Click your present to unwrap it!</p>
+    <p id="instruction">
+      Click your present to unwrap it!
+    </p>
+
   </section>
 
-  <section id="reveal" aria-live="polite">
-    <h2>Your Mystery Muse is...</h2>
-    <h1 id="artist"></h1>
+  <section
+    id="reveal"
+    aria-live="polite"
+    tabindex="-1"
+  >
+
+    <p class="reveal-label">
+      Your mystery artist is...
+    </p>
+
+    <div id="artist"></div>
 
     <div id="artwork-container"></div>
 
-    <p id="message"></p>
+    <div id="letter" hidden>
 
-    <a id="download" hidden download>
-      Download your artwork
-    </a>
+      <div class="letter-decoration">💌</div>
+
+      <div class="letter-title">
+        A little note from your artist
+      </div>
+
+      <p id="message"></p>
+
+      <p id="signature"></p>
+
+    </div>
+
+    <p class="thank-you">
+      Thank you for participating in this year's
+      Mystery Muse!
+    </p>
+
   </section>
 
   <footer>
-    Mystery Muse • Echoes of Sarepia
+    Mystery Muse 2026 • Echoes of Sarepia
   </footer>
 
 </main>
 
 <script>
 
-/* SAMPLE GIFT INFORMATION */
+/* =====================================
+
+   EDIT YOUR GIFT DETAILS HERE
+
+===================================== */
 
 const gift = {
+
   recipient: "Sample Recipient",
+
   artist: "Sample Artist",
+
   artwork: "",
-  message: "Merry Christmas! I hope you enjoy your gift!"
+
+  message: `Merry Christmas! I had so much fun drawing your character. I hope you love your gift and have a wonderful Christmas!`
+
 };
 
-document.getElementById("recipient").textContent = gift.recipient;
+/* =====================================
 
-document.getElementById("artist").textContent = gift.artist;
+   NO NEED TO EDIT BELOW THIS POINT
 
-document.getElementById("message").textContent = gift.message;
+===================================== */
 
-const container = document.getElementById("artwork-container");
+document.getElementById("recipient").textContent =
+  gift.recipient;
+
+document.getElementById("tag-name").textContent =
+  gift.recipient;
+
+document.getElementById("artist").textContent =
+  gift.artist;
+
+const container =
+  document.getElementById("artwork-container");
+
+/* LOAD ARTWORK */
 
 if (gift.artwork) {
+
   const image = document.createElement("img");
+
   image.src = gift.artwork;
   image.alt = "Your Mystery Muse artwork";
   image.className = "artwork";
+
+  image.onerror = function () {
+    const notice = document.createElement("div");
+    notice.className = "placeholder";
+    notice.textContent = "Artwork could not be loaded.";
+    container.replaceChildren(notice);
+  };
+
   container.appendChild(image);
 
-  const download = document.getElementById("download");
-  download.href = gift.artwork;
-  download.hidden = false;
 } else {
+
   const placeholder = document.createElement("div");
+
   placeholder.className = "placeholder";
   placeholder.textContent = "🎨 Sample Artwork";
+
   container.appendChild(placeholder);
+
 }
 
+/* LOAD PERSONAL MESSAGE */
+
+if (gift.message && gift.message.trim()) {
+
+  document.getElementById("message").textContent =
+    gift.message;
+
+  document.getElementById("signature").textContent =
+    "From, " + gift.artist;
+
+  document.getElementById("letter").hidden = false;
+
+}
+
+/* OPEN PRESENT */
+
 function openGift() {
+
   const present = document.getElementById("gift");
 
   if (present.disabled) return;
@@ -285,26 +770,76 @@ function openGift() {
   document.getElementById("instruction").textContent =
     "Unwrapping your gift...";
 
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!reducedMotion) {
+
+    for (let i = 0; i < 22; i++) {
+
+      const sparkle = document.createElement("span");
+
+      sparkle.className = "sparkle";
+      sparkle.textContent = i % 2 === 0 ? "✦" : "✧";
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 80 + Math.random() * 150;
+
+      sparkle.style.setProperty(
+        "--x",
+        Math.cos(angle) * distance + "px"
+      );
+
+      sparkle.style.setProperty(
+        "--y",
+        Math.sin(angle) * distance + "px"
+      );
+
+      present.appendChild(sparkle);
+
+    }
+
+  }
+
   setTimeout(() => {
-    document.getElementById("welcome").style.display = "none";
-    document.getElementById("reveal").classList.add("visible");
-  }, 1000);
+
+    document.getElementById("welcome").style.display =
+      "none";
+
+    const reveal = document.getElementById("reveal");
+
+    reveal.classList.add("visible");
+    reveal.focus({ preventScroll: true });
+
+    reveal.scrollIntoView({
+      behavior: reducedMotion ? "instant" : "smooth",
+      block: "start"
+    });
+
+  }, reducedMotion ? 0 : 1150);
+
 }
 
-/* Generate falling snow */
+/* GENERATE FALLING SNOW */
 
 for (let i = 0; i < 45; i++) {
+
   const snow = document.createElement("div");
 
   snow.className = "snowflake";
-  snow.textContent = "❄";
+  snow.textContent = i % 3 === 0 ? "❄" : "•";
+
   snow.style.left = Math.random() * 100 + "vw";
-  snow.style.fontSize = (8 + Math.random() * 12) + "px";
-  snow.style.opacity = Math.random() * 0.6 + 0.2;
-  snow.style.animationDuration = (6 + Math.random() * 10) + "s";
-  snow.style.animationDelay = (-Math.random() * 15) + "s";
+  snow.style.fontSize = 8 + Math.random() * 15 + "px";
+  snow.style.opacity = 0.3 + Math.random() * 0.6;
+  snow.style.animationDuration =
+    7 + Math.random() * 10 + "s";
+  snow.style.animationDelay =
+    -Math.random() * 15 + "s";
 
   document.body.appendChild(snow);
+
 }
 
 </script>
