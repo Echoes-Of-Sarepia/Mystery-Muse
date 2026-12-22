@@ -2,297 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Mystery Muse | Echoes of Sarepia</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=Nunito:wght@400;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
-/* Redesigned Christmas Present */
 
-.gift {
-  width: 240px;
-  height: 230px;
-  margin: 35px auto 15px;
-  overflow: visible;
-}
-
-/* Dimensional box */
-
-.box {
-  left: 12px;
-  bottom: 4px;
-  width: 216px;
-  height: 132px;
-
-  border: none;
-  border-radius: 0;
-
-  clip-path: polygon(
-    0 0,
-    50% 22%,
-    100% 0,
-    100% 78%,
-    50% 100%,
-    0 78%
-  );
-
-  background: linear-gradient(
-    90deg,
-    #bd3546 0%,
-    #a52c3c 50%,
-    #842332 50%,
-    #70202d 100%
-  );
-
-  box-shadow: none;
-}
-
-/* Ribbons on both sides */
-
-.box .ribbon {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-
-  background: linear-gradient(
-    90deg,
-    transparent 21%,
-    #c8a563 21%,
-    #c8a563 22%,
-    #34563b 22%,
-    #52794b 28%,
-    #34563b 34%,
-    #c8a563 34%,
-    #c8a563 35%,
-    transparent 35%,
-    transparent 65%,
-    #bda060 65%,
-    #bda060 66%,
-    #264b32 66%,
-    #3b653d 72%,
-    #264b32 78%,
-    #bda060 78%,
-    #bda060 79%,
-    transparent 79%
-  );
-}
-
-/* Dimensional lid */
-
-.lid {
-  top: 49px;
-  left: 2px;
-  width: 236px;
-  height: 90px;
-
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-/* Top surface */
-
-.lid::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  width: 100%;
-  height: 68px;
-
-  transform: none;
-
-  clip-path: polygon(
-    50% 0,
-    100% 50%,
-    50% 100%,
-    0 50%
-  );
-
-  background:
-    linear-gradient(
-      28deg,
-      transparent 42%,
-      #d2b475 42%,
-      #d2b475 43%,
-      #41683f 43%,
-      #41683f 57%,
-      #d2b475 57%,
-      #d2b475 58%,
-      transparent 58%
-    ),
-    linear-gradient(
-      -28deg,
-      transparent 42%,
-      #d2b475 42%,
-      #d2b475 43%,
-      #41683f 43%,
-      #41683f 57%,
-      #d2b475 57%,
-      #d2b475 58%,
-      transparent 58%
-    ),
-    #d0525d;
-}
-
-/* Front edge of lid */
-
-.lid::after {
-  content: "";
-  position: absolute;
-  top: 34px;
-  left: 0;
-  width: 100%;
-  height: 53px;
-
-  clip-path: polygon(
-    0 0,
-    50% 64%,
-    100% 0,
-    100% 36%,
-    50% 100%,
-    0 36%
-  );
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent 22%,
-      #c8a563 22%,
-      #41683f 23%,
-      #41683f 34%,
-      #c8a563 35%,
-      transparent 36%,
-      transparent 64%,
-      #c8a563 64%,
-      #34563b 65%,
-      #34563b 76%,
-      #c8a563 77%,
-      transparent 78%
-    ),
-    linear-gradient(
-      90deg,
-      #ae2e40 50%,
-      #842332 50%
-    );
-}
-
-.lid-ribbon {
-  display: none;
-}
-
-/* Elegant looped bow */
-
-.bow-left,
-.bow-right {
-  top: -19px;
-  width: 76px;
-  height: 43px;
-
-  background: transparent;
-  border: 10px solid #477348;
-  outline: 1px solid #294b31;
-
-  box-shadow:
-    inset 0 2px 2px #233e3280,
-    0 2px 2px #233e3230;
-
-  z-index: 6;
-}
-
-.bow-left {
-  right: 49%;
-  border-radius: 65% 60% 15% 60%;
-  transform: rotate(24deg);
-}
-
-.bow-right {
-  left: 49%;
-  border-radius: 60% 65% 60% 15%;
-  transform: rotate(-24deg);
-}
-
-/* Bow knot */
-
-.bow-knot {
-  top: 10px;
-  left: calc(50% - 14px);
-  width: 28px;
-  height: 24px;
-
-  background: linear-gradient(
-    135deg,
-    #71935a,
-    #355d3a
-  );
-
-  border: 2px solid #294b31;
-  border-radius: 8px;
-  z-index: 8;
-}
-
-/* Flowing ribbon ends */
-
-.bow-tail-left,
-.bow-tail-right {
-  top: 23px;
-  width: 29px;
-  height: 57px;
-
-  background: linear-gradient(
-    90deg,
-    #325638,
-    #608451,
-    #325638
-  );
-
-  z-index: 5;
-}
-
-.bow-tail-left {
-  left: 80px;
-  transform: rotate(30deg);
-}
-
-.bow-tail-right {
-  right: 80px;
-  transform: rotate(-30deg);
-}
-
-/* Parchment gift tag */
-
-.gift-tag {
-  top: 127px;
-  right: 12px;
-  width: 85px;
-  min-height: 43px;
-  padding: 5px 7px;
-
-  background: #f9ebcd;
-  border: 1px solid #c4a773;
-  border-radius: 3px;
-
-  font-size: 16px;
-  color: #674c32;
-
-  transform: rotate(12deg);
-  box-shadow: 1px 3px 5px #0003;
-}
-
-.gift-tag small {
-  font-size: 11px;
-}
-
-/* Soft shadow beneath the present */
-
-.gift-shadow {
-  bottom: -8px;
-  background: #244c4930;
-  filter: blur(7px);
-}
 <style>
 
 * {
@@ -309,12 +26,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #c3def3;
-  background-image: url("background.png");
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background: #c3def3 url("background.png")
+    center center / contain no-repeat fixed;
   color: var(--green);
   font-family: "Nunito", Arial, sans-serif;
   text-align: center;
@@ -385,25 +98,23 @@ h2 {
     0 0 18px #fff8e7;
 }
 
-#welcome h2 {
-  color: var(--green);
-}
-
 #welcome p {
   font-weight: 700;
 }
 
-/* PRESENT */
+/* CHRISTMAS PRESENT */
 
 .gift {
   position: relative;
   display: block;
-  width: 220px;
-  height: 220px;
-  margin: 35px auto 15px;
-  background: transparent;
+  width: 250px;
+  height: 240px;
+  margin: 25px auto;
+  padding: 0;
   border: none;
+  background: transparent;
   cursor: pointer;
+  overflow: visible;
   animation: float 3s ease-in-out infinite;
   -webkit-tap-highlight-color: transparent;
 }
@@ -414,68 +125,87 @@ h2 {
 
 .gift:focus-visible {
   outline: 3px dashed var(--green);
-  outline-offset: 12px;
-  border-radius: 15px;
+  outline-offset: 10px;
+  border-radius: 10px;
 }
 
 @keyframes float {
   0%, 100% {
     transform: translateY(0);
   }
+
   50% {
-    transform: translateY(-9px);
+    transform: translateY(-8px);
   }
 }
 
+/* PRESENT SHADOW */
+
 .gift-shadow {
   position: absolute;
-  bottom: -8px;
+  bottom: 0;
   left: 10%;
   width: 80%;
   height: 20px;
-  background: #244c4933;
   border-radius: 50%;
-  filter: blur(5px);
+  background: #234f3933;
+  filter: blur(7px);
 }
 
-/* PRESENT BOX */
+/* DIMENSIONAL BOX */
 
 .box {
   position: absolute;
-  bottom: 0;
-  left: 6px;
-  width: 208px;
-  height: 145px;
-  background-color: #b83744;
-  background-image:
-    radial-gradient(#f8dfb8 2px, transparent 2.5px),
-    radial-gradient(#f8dfb8 2px, transparent 2.5px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
-  border: 3px solid #7e2733;
-  border-radius: 6px 6px 12px 12px;
-  box-shadow:
-    inset -15px -9px 0 #812b3644,
-    inset 5px 0 0 #ffffff18;
-  overflow: hidden;
-}
+  bottom: 8px;
+  left: 15px;
+  width: 220px;
+  height: 140px;
 
-/* GREEN RIBBON */
+  clip-path: polygon(
+    0 0,
+    50% 23%,
+    100% 0,
+    100% 77%,
+    50% 100%,
+    0 77%
+  );
 
-.ribbon {
-  position: absolute;
-  top: 0;
-  left: calc(50% - 22px);
-  width: 44px;
-  height: 100%;
   background: linear-gradient(
     90deg,
-    #214b35,
-    #497b4e,
-    #315c3c
+    #bd3546 0%,
+    #a52c3c 50%,
+    #892737 50%,
+    #70202d 100%
   );
-  border-left: 2px solid #d5bd79;
-  border-right: 2px solid #d5bd79;
+}
+
+/* RIBBON STRIPS */
+
+.box-ribbon {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent 21%,
+    #c8a563 21%,
+    #c8a563 22%,
+    #34563b 22%,
+    #52794b 28%,
+    #34563b 34%,
+    #c8a563 34%,
+    #c8a563 35%,
+    transparent 35%,
+    transparent 65%,
+    #bda060 65%,
+    #bda060 66%,
+    #264b32 66%,
+    #3b653d 72%,
+    #264b32 78%,
+    #bda060 78%,
+    #bda060 79%,
+    transparent 79%
+  );
 }
 
 /* PRESENT LID */
@@ -483,109 +213,206 @@ h2 {
 .lid {
   position: absolute;
   top: 55px;
-  left: -3px;
-  width: 226px;
-  height: 38px;
-  background: #ce4a54;
-  border: 3px solid #7e2733;
-  border-radius: 6px;
-  box-shadow: inset 0 -7px 0 #942b3533;
+  left: 2px;
+  width: 246px;
+  height: 90px;
   z-index: 4;
-  transition: transform 1s ease, opacity 1s ease;
+
+  transition:
+    transform 1s ease,
+    opacity 1s ease;
 }
 
-.lid-ribbon {
+/* TOP OF THE LID */
+
+.lid-top {
   position: absolute;
   top: 0;
-  left: calc(50% - 23px);
-  width: 46px;
-  height: 100%;
-  background: #416f45;
-  border-left: 2px solid #d5bd79;
-  border-right: 2px solid #d5bd79;
+  left: 0;
+  width: 100%;
+  height: 72px;
+
+  clip-path: polygon(
+    50% 0,
+    100% 50%,
+    50% 100%,
+    0 50%
+  );
+
+  background:
+    linear-gradient(
+      28deg,
+      transparent 42%,
+      #d2b475 42%,
+      #d2b475 43%,
+      #41683f 43%,
+      #41683f 57%,
+      #d2b475 57%,
+      #d2b475 58%,
+      transparent 58%
+    ),
+    linear-gradient(
+      -28deg,
+      transparent 42%,
+      #d2b475 42%,
+      #d2b475 43%,
+      #41683f 43%,
+      #41683f 57%,
+      #d2b475 57%,
+      #d2b475 58%,
+      transparent 58%
+    ),
+    #d0525d;
 }
 
-/* ILLUSTRATED BOW */
+/* FRONT OF THE LID */
+
+.lid-front {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  width: 100%;
+  height: 55px;
+
+  clip-path: polygon(
+    0 0,
+    50% 65%,
+    100% 0,
+    100% 35%,
+    50% 100%,
+    0 35%
+  );
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 22%,
+      #c8a563 22%,
+      #41683f 23%,
+      #41683f 34%,
+      #c8a563 35%,
+      transparent 36%,
+      transparent 64%,
+      #c8a563 64%,
+      #34563b 65%,
+      #34563b 76%,
+      #c8a563 77%,
+      transparent 78%
+    ),
+    linear-gradient(
+      90deg,
+      #ae2e40 50%,
+      #842332 50%
+    );
+}
+
+/* CHRISTMAS BOW */
 
 .bow-left,
 .bow-right {
   position: absolute;
-  top: -42px;
-  width: 72px;
-  height: 44px;
-  background: #497b4e;
-  border: 3px solid #234f39;
-  box-shadow: inset 0 -8px 0 #234f3944;
+  top: -19px;
+  width: 76px;
+  height: 43px;
+  background: transparent;
+  border: 10px solid #477348;
+  outline: 1px solid #294b31;
+
+  box-shadow:
+    inset 0 2px 3px #233e3266,
+    0 2px 2px #233e3230;
+
+  z-index: 6;
 }
 
 .bow-left {
-  right: 50%;
-  border-radius: 50% 55% 15% 50%;
-  transform: rotate(18deg);
+  right: 49%;
+  border-radius: 65% 60% 15% 60%;
+  transform: rotate(24deg);
 }
 
 .bow-right {
-  left: 50%;
-  border-radius: 55% 50% 50% 15%;
-  transform: rotate(-18deg);
+  left: 49%;
+  border-radius: 60% 65% 60% 15%;
+  transform: rotate(-24deg);
 }
 
 .bow-knot {
   position: absolute;
-  left: calc(50% - 17px);
-  top: -19px;
-  width: 34px;
-  height: 27px;
-  border-radius: 9px;
-  background: #5f8c50;
-  border: 3px solid #234f39;
-  z-index: 5;
+  top: 10px;
+  left: calc(50% - 14px);
+  width: 28px;
+  height: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #71935a,
+    #355d3a
+  );
+
+  border: 2px solid #294b31;
+  border-radius: 8px;
+  z-index: 8;
 }
 
 .bow-tail-left,
 .bow-tail-right {
   position: absolute;
-  top: -2px;
-  width: 30px;
-  height: 65px;
-  background: #497b4e;
-  clip-path: polygon(
-    0 0, 100% 0, 100% 100%,
-    50% 80%, 0 100%
+  top: 23px;
+  width: 29px;
+  height: 57px;
+
+  background: linear-gradient(
+    90deg,
+    #325638,
+    #608451,
+    #325638
   );
-  z-index: 2;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    50% 80%,
+    0 100%
+  );
+
+  z-index: 5;
 }
 
 .bow-tail-left {
-  left: 70px;
-  transform: rotate(25deg);
+  left: 87px;
+  transform: rotate(30deg);
 }
 
 .bow-tail-right {
-  right: 70px;
-  transform: rotate(-25deg);
+  right: 87px;
+  transform: rotate(-30deg);
 }
 
 /* PERSONALISED GIFT TAG */
 
 .gift-tag {
   position: absolute;
-  top: 120px;
-  right: -22px;
-  width: 105px;
-  min-height: 55px;
-  padding: 8px;
-  background: #fff2d4;
+  top: 140px;
+  right: 12px;
+  width: 90px;
+  min-height: 43px;
+  padding: 5px 7px;
+
+  background: #f9ebcd;
+  border: 1px solid #c4a773;
+  border-radius: 3px;
   color: #674c32;
-  border: 2px solid #c3a16b;
-  border-radius: 4px;
+
   font-family: "Caveat", cursive;
   font-size: 17px;
   line-height: 1.1;
   overflow-wrap: anywhere;
+
   transform: rotate(12deg);
-  box-shadow: 2px 4px 5px #0002;
-  z-index: 6;
+  box-shadow: 1px 3px 5px #0003;
+  z-index: 7;
 }
 
 .gift-tag small {
@@ -598,11 +425,10 @@ h2 {
 .gift.opened {
   animation: none;
   pointer-events: none;
-  cursor: default;
 }
 
 .gift.opened .lid {
-  transform: translate(-45px, -150px) rotate(-30deg);
+  transform: translate(-45px, -150px) rotate(-25deg);
   opacity: 0;
 }
 
@@ -611,26 +437,29 @@ h2 {
   transition: opacity 0.5s;
 }
 
-.gift.opened .box {
-  animation: unwrap 1.15s forwards;
-}
-
 .gift.opened .gift-shadow {
   opacity: 0;
   transition: opacity 1s;
 }
 
+.gift.opened .box {
+  animation: unwrap 1.1s forwards;
+}
+
 @keyframes unwrap {
   30% {
     transform: scale(1.08);
-    box-shadow: 0 0 70px 35px #fff0ac;
+    filter: brightness(1.8);
   }
 
   100% {
     transform: scale(0.8);
+    filter: brightness(2);
     opacity: 0;
   }
 }
+
+/* GOLDEN SPARKLES */
 
 .sparkle {
   position: absolute;
@@ -669,12 +498,14 @@ h2 {
 
 #reveal {
   display: none;
+  max-width: 680px;
   margin: 55px auto 20px;
   padding: 30px;
-  max-width: 680px;
+
   background: var(--cream);
   border: 3px solid var(--green);
   border-radius: 18px;
+
   box-shadow:
     0 0 0 5px #e6c178,
     0 12px 35px #183e2b35;
@@ -698,7 +529,6 @@ h2 {
 }
 
 .reveal-label {
-  color: var(--green);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 27px;
   margin-bottom: 0;
@@ -731,13 +561,11 @@ h2 {
   border-radius: 8px;
   padding: 70px 15px;
   font-size: 22px;
-  color: var(--green);
 }
 
 /* PERSONAL CHRISTMAS CARD */
 
 #letter {
-  position: relative;
   background: #fffdf5;
   border: 1px solid #d9c69c;
   border-radius: 5px;
@@ -756,7 +584,6 @@ h2 {
 }
 
 .letter-title {
-  color: var(--green);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 24px;
   font-weight: 700;
@@ -778,6 +605,36 @@ h2 {
   color: var(--red);
   text-align: right;
   margin: 20px 0 0;
+}
+
+/* DISCORD GALLERY BUTTON */
+
+#gallery-link {
+  display: inline-block;
+  margin: 25px auto 5px;
+  padding: 13px 25px;
+
+  background: var(--green);
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+
+  font-family: "Nunito", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: 0 4px 8px #183e2b25;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#gallery-link:hover {
+  background: #3b6848;
+  transform: translateY(-2px);
+}
+
+#gallery-link[hidden] {
+  display: none;
 }
 
 .thank-you {
@@ -803,6 +660,8 @@ h2 {
     transform: translateY(110vh) rotate(180deg);
   }
 }
+
+/* FOOTER */
 
 footer {
   margin-top: 40px;
@@ -842,7 +701,7 @@ footer {
   }
 }
 
-/* REDUCED MOTION */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -866,7 +725,9 @@ footer {
 
 <main>
 
-  <p class="subtitle">Echoes of Sarepia</p>
+  <p class="subtitle">
+    Echoes of Sarepia
+  </p>
 
   <h1>Mystery Muse</h1>
 
@@ -885,23 +746,29 @@ footer {
     <button
       class="gift"
       id="gift"
-      onclick="openGift()"
+      type="button"
       aria-label="Unwrap your Christmas gift"
     >
 
       <div class="gift-shadow"></div>
 
       <div class="box">
-        <div class="ribbon"></div>
+        <div class="box-ribbon"></div>
       </div>
 
       <div class="lid">
-        <div class="lid-ribbon"></div>
+
+        <div class="lid-top"></div>
+        <div class="lid-front"></div>
+
         <div class="bow-left"></div>
         <div class="bow-right"></div>
+
         <div class="bow-tail-left"></div>
         <div class="bow-tail-right"></div>
+
         <div class="bow-knot"></div>
+
       </div>
 
       <div class="gift-tag">
@@ -945,6 +812,15 @@ footer {
 
     </div>
 
+    <a
+      id="gallery-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      hidden
+    >
+      View gift in the gallery
+    </a>
+
     <p class="thank-you">
       Thank you for participating in this year's
       Mystery Muse!
@@ -960,11 +836,11 @@ footer {
 
 <script>
 
-/* =====================================
+/* ======================================
 
    EDIT YOUR GIFT DETAILS HERE
 
-===================================== */
+====================================== */
 
 const gift = {
 
@@ -974,15 +850,17 @@ const gift = {
 
   artwork: "",
 
-  message: `Merry Christmas! I had so much fun drawing your character. I hope you love your gift and have a wonderful Christmas!`
+  message: `Merry Christmas! I had so much fun drawing your character. I hope you love your gift and have a wonderful Christmas!`,
+
+  forumLink: ""
 
 };
 
-/* =====================================
+/* ======================================
 
    NO NEED TO EDIT BELOW THIS POINT
 
-===================================== */
+====================================== */
 
 document.getElementById("recipient").textContent =
   gift.recipient;
@@ -993,10 +871,10 @@ document.getElementById("tag-name").textContent =
 document.getElementById("artist").textContent =
   gift.artist;
 
+/* LOAD ARTWORK */
+
 const container =
   document.getElementById("artwork-container");
-
-/* LOAD ARTWORK */
 
 if (gift.artwork) {
 
@@ -1007,10 +885,14 @@ if (gift.artwork) {
   image.className = "artwork";
 
   image.onerror = function () {
+
     const notice = document.createElement("div");
+
     notice.className = "placeholder";
     notice.textContent = "Artwork could not be loaded.";
+
     container.replaceChildren(notice);
+
   };
 
   container.appendChild(image);
@@ -1040,15 +922,46 @@ if (gift.message && gift.message.trim()) {
 
 }
 
+/* LOAD DISCORD FORUM LINK */
+
+if (gift.forumLink && gift.forumLink.trim()) {
+
+  try {
+
+    const url = new URL(gift.forumLink);
+
+    if (
+      url.protocol === "https:" &&
+      url.hostname === "discord.com" &&
+      url.pathname.startsWith("/channels/")
+    ) {
+
+      const galleryLink =
+        document.getElementById("gallery-link");
+
+      galleryLink.href = url.href;
+      galleryLink.hidden = false;
+
+    }
+
+  } catch (error) {
+    console.warn("Invalid Discord forum link.");
+  }
+
+}
+
 /* OPEN PRESENT */
 
-function openGift() {
+const present = document.getElementById("gift");
 
-  const present = document.getElementById("gift");
+present.addEventListener("click", openGift);
+
+function openGift() {
 
   if (present.disabled) return;
 
   present.disabled = true;
+
   present.classList.add("opened");
 
   document.getElementById("instruction").textContent =
@@ -1065,9 +978,12 @@ function openGift() {
       const sparkle = document.createElement("span");
 
       sparkle.className = "sparkle";
-      sparkle.textContent = i % 2 === 0 ? "✦" : "✧";
+
+      sparkle.textContent =
+        i % 2 === 0 ? "✦" : "✧";
 
       const angle = Math.random() * Math.PI * 2;
+
       const distance = 80 + Math.random() * 150;
 
       sparkle.style.setProperty(
@@ -1094,11 +1010,15 @@ function openGift() {
     const reveal = document.getElementById("reveal");
 
     reveal.classList.add("visible");
+
     reveal.focus({ preventScroll: true });
 
     reveal.scrollIntoView({
-      behavior: reducedMotion ? "instant" : "smooth",
+
+      behavior: reducedMotion ? "auto" : "smooth",
+
       block: "start"
+
     });
 
   }, reducedMotion ? 0 : 1150);
@@ -1112,13 +1032,22 @@ for (let i = 0; i < 45; i++) {
   const snow = document.createElement("div");
 
   snow.className = "snowflake";
-  snow.textContent = i % 3 === 0 ? "❄" : "•";
 
-  snow.style.left = Math.random() * 100 + "vw";
-  snow.style.fontSize = 8 + Math.random() * 15 + "px";
-  snow.style.opacity = 0.3 + Math.random() * 0.6;
+  snow.textContent =
+    i % 3 === 0 ? "❄" : "•";
+
+  snow.style.left =
+    Math.random() * 100 + "vw";
+
+  snow.style.fontSize =
+    8 + Math.random() * 15 + "px";
+
+  snow.style.opacity =
+    0.3 + Math.random() * 0.6;
+
   snow.style.animationDuration =
     7 + Math.random() * 10 + "s";
+
   snow.style.animationDelay =
     -Math.random() * 15 + "s";
 
