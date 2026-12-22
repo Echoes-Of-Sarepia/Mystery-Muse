@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mystery Muse | Echoes of Sarepia</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom, #536e54, #142c24);
+  color: #fff4df;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 70px);
+  font-style: italic;
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+h2 {
+  font-weight: normal;
+}
+
+.subtitle {
+  letter-spacing: 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.tree {
+  font-size: 140px;
+  margin: 20px auto 0;
+  filter: drop-shadow(0 0 25px #e5c27c55);
+}
+
+/* Christmas present */
+
+.gift {
+  position: relative;
+  width: 190px;
+  height: 170px;
+  margin: 40px auto 25px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: transform 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift:hover {
+  transform: translateY(-8px);
+}
+
+.box {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: #a83e48;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px #0005;
+  overflow: hidden;
+}
+
+.ribbon {
+  position: absolute;
+  width: 34px;
+  height: 100%;
+  background: #e8c78a;
+  left: calc(50% - 17px);
+}
+
+.lid {
+  position: absolute;
+  width: 210px;
+  height: 35px;
+  top: 30px;
+  left: -10px;
+  background: #c45a63;
+  border-radius: 5px;
+  z-index: 2;
+  transition: transform 1s, opacity 1s;
+}
+
+.lid::before {
+  content: "🎀";
+  position: absolute;
+  font-size: 54px;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gift.opened .lid {
+  transform: translateY(-100px) rotate(-25deg);
+  opacity: 0;
+}
+
+.gift.opened .box {
+  animation: glow 1s forwards;
+}
+
+@keyframes glow {
+  50% { box-shadow: 0 0 80px #fff3b0; }
+  100% { opacity: 0; }
+}
+
+/* Artwork reveal */
+
+#reveal {
+  display: none;
+  background: #f5edda;
+  color: #344d39;
+  padding: 30px;
+  border: 2px solid #d9c69d;
+  border-radius: 16px;
+  margin-top: 30px;
+}
+
+#reveal.visible {
+  display: block;
+  animation: appear 1s ease;
+}
+
+.artwork {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.placeholder {
+  padding: 60px 15px;
+  background: #dce3cf;
+  border-radius: 8px;
+  font-size: 24px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Falling snow */
+
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(180deg); }
+}
+
+footer {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .snowflake {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+  <p class="subtitle">Echoes of Sarepia</p>
+  <h1>Mystery Muse</h1>
+  <p>Christmas Art Exchange 2026</p>
+
+  <div class="tree" aria-hidden="true">🎄</div>
+
+  <section id="welcome">
+    <h2>Merry Christmas, <span id="recipient"></span>!</h2>
+    <p>A special gift awaits you beneath the tree.</p>
+
+    <button class="gift" id="gift" onclick="openGift()"
+      aria-label="Unwrap your Christmas gift">
+      <div class="box">
+        <div class="ribbon"></div>
+      </div>
+      <div class="lid"></div>
+    </button>
+
+    <p id="instruction">Click your present to unwrap it!</p>
+  </section>
+
+  <section id="reveal" aria-live="polite">
+    <h2>Your Mystery Muse is...</h2>
+    <h1 id="artist"></h1>
+
+    <div id="artwork-container"></div>
+
+    <p id="message"></p>
+
+    <a id="download" hidden download>
+      Download your artwork
+    </a>
+  </section>
+
+  <footer>
+    Mystery Muse • Echoes of Sarepia
+  </footer>
+
+</main>
+
+<script>
+
+/* SAMPLE GIFT INFORMATION */
+
+const gift = {
+  recipient: "Sample Recipient",
+  artist: "Sample Artist",
+  artwork: "",
+  message: "Merry Christmas! I hope you enjoy your gift!"
+};
+
+document.getElementById("recipient").textContent = gift.recipient;
+
+document.getElementById("artist").textContent = gift.artist;
+
+document.getElementById("message").textContent = gift.message;
+
+const container = document.getElementById("artwork-container");
+
+if (gift.artwork) {
+  const image = document.createElement("img");
+  image.src = gift.artwork;
+  image.alt = "Your Mystery Muse artwork";
+  image.className = "artwork";
+  container.appendChild(image);
+
+  const download = document.getElementById("download");
+  download.href = gift.artwork;
+  download.hidden = false;
+} else {
+  const placeholder = document.createElement("div");
+  placeholder.className = "placeholder";
+  placeholder.textContent = "🎨 Sample Artwork";
+  container.appendChild(placeholder);
+}
+
+function openGift() {
+  const present = document.getElementById("gift");
+
+  if (present.disabled) return;
+
+  present.disabled = true;
+  present.classList.add("opened");
+
+  document.getElementById("instruction").textContent =
+    "Unwrapping your gift...";
+
+  setTimeout(() => {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("reveal").classList.add("visible");
+  }, 1000);
+}
+
+/* Generate falling snow */
+
+for (let i = 0; i < 45; i++) {
+  const snow = document.createElement("div");
+
+  snow.className = "snowflake";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (8 + Math.random() * 12) + "px";
+  snow.style.opacity = Math.random() * 0.6 + 0.2;
+  snow.style.animationDuration = (6 + Math.random() * 10) + "s";
+  snow.style.animationDelay = (-Math.random() * 15) + "s";
+
+  document.body.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
