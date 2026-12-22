@@ -1124,7 +1124,7 @@ footer {
 
 </dialog>
 
-<script>
+<script type="module">
 
 /* ======================================
 
@@ -1132,19 +1132,49 @@ footer {
 
 ====================================== */
 
-const gift = {
-
+let gift = {
   recipient: "Sample Recipient",
-
   artist: "Sample Artist",
-
   artwork: ["", "", "", ""],
-
-  message: `Merry Christmas! I had so much fun drawing your character. I hope you love your gifts!`,
-
+  message: "Merry Christmas! This is a test gift.",
   forumLink: ""
-
 };
+
+const params = new URLSearchParams(window.location.search);
+const giftId = params.get("gift");
+
+if (giftId) {
+  try {
+
+    if (!/^[a-zA-Z0-9_-]+$/.test(giftId)) {
+      throw new Error("Invalid gift name.");
+    }
+
+    const response = await fetch(
+      "gifts/" + giftId + ".json",
+      { cache: "no-cache" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Gift not found.");
+    }
+
+    gift = await response.json();
+
+  } catch (error) {
+
+    document.querySelector(".greeting h2").textContent =
+      "Gift not found!";
+
+    document.querySelector(".greeting p").textContent =
+      "Please contact a staff member for your correct gift link.";
+
+    document.getElementById("gift").style.display = "none";
+    document.getElementById("instruction").style.display = "none";
+
+    throw error;
+  }
+}
 
 /* ======================================
 
