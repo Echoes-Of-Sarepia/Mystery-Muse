@@ -8,7 +8,291 @@
 <title>Mystery Muse | Echoes of Sarepia</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=Nunito:wght@400;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+/* Redesigned Christmas Present */
 
+.gift {
+  width: 240px;
+  height: 230px;
+  margin: 35px auto 15px;
+  overflow: visible;
+}
+
+/* Dimensional box */
+
+.box {
+  left: 12px;
+  bottom: 4px;
+  width: 216px;
+  height: 132px;
+
+  border: none;
+  border-radius: 0;
+
+  clip-path: polygon(
+    0 0,
+    50% 22%,
+    100% 0,
+    100% 78%,
+    50% 100%,
+    0 78%
+  );
+
+  background: linear-gradient(
+    90deg,
+    #bd3546 0%,
+    #a52c3c 50%,
+    #842332 50%,
+    #70202d 100%
+  );
+
+  box-shadow: none;
+}
+
+/* Ribbons on both sides */
+
+.box .ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent 21%,
+    #c8a563 21%,
+    #c8a563 22%,
+    #34563b 22%,
+    #52794b 28%,
+    #34563b 34%,
+    #c8a563 34%,
+    #c8a563 35%,
+    transparent 35%,
+    transparent 65%,
+    #bda060 65%,
+    #bda060 66%,
+    #264b32 66%,
+    #3b653d 72%,
+    #264b32 78%,
+    #bda060 78%,
+    #bda060 79%,
+    transparent 79%
+  );
+}
+
+/* Dimensional lid */
+
+.lid {
+  top: 49px;
+  left: 2px;
+  width: 236px;
+  height: 90px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Top surface */
+
+.lid::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 68px;
+
+  transform: none;
+
+  clip-path: polygon(
+    50% 0,
+    100% 50%,
+    50% 100%,
+    0 50%
+  );
+
+  background:
+    linear-gradient(
+      28deg,
+      transparent 42%,
+      #d2b475 42%,
+      #d2b475 43%,
+      #41683f 43%,
+      #41683f 57%,
+      #d2b475 57%,
+      #d2b475 58%,
+      transparent 58%
+    ),
+    linear-gradient(
+      -28deg,
+      transparent 42%,
+      #d2b475 42%,
+      #d2b475 43%,
+      #41683f 43%,
+      #41683f 57%,
+      #d2b475 57%,
+      #d2b475 58%,
+      transparent 58%
+    ),
+    #d0525d;
+}
+
+/* Front edge of lid */
+
+.lid::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 0;
+  width: 100%;
+  height: 53px;
+
+  clip-path: polygon(
+    0 0,
+    50% 64%,
+    100% 0,
+    100% 36%,
+    50% 100%,
+    0 36%
+  );
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 22%,
+      #c8a563 22%,
+      #41683f 23%,
+      #41683f 34%,
+      #c8a563 35%,
+      transparent 36%,
+      transparent 64%,
+      #c8a563 64%,
+      #34563b 65%,
+      #34563b 76%,
+      #c8a563 77%,
+      transparent 78%
+    ),
+    linear-gradient(
+      90deg,
+      #ae2e40 50%,
+      #842332 50%
+    );
+}
+
+.lid-ribbon {
+  display: none;
+}
+
+/* Elegant looped bow */
+
+.bow-left,
+.bow-right {
+  top: -19px;
+  width: 76px;
+  height: 43px;
+
+  background: transparent;
+  border: 10px solid #477348;
+  outline: 1px solid #294b31;
+
+  box-shadow:
+    inset 0 2px 2px #233e3280,
+    0 2px 2px #233e3230;
+
+  z-index: 6;
+}
+
+.bow-left {
+  right: 49%;
+  border-radius: 65% 60% 15% 60%;
+  transform: rotate(24deg);
+}
+
+.bow-right {
+  left: 49%;
+  border-radius: 60% 65% 60% 15%;
+  transform: rotate(-24deg);
+}
+
+/* Bow knot */
+
+.bow-knot {
+  top: 10px;
+  left: calc(50% - 14px);
+  width: 28px;
+  height: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #71935a,
+    #355d3a
+  );
+
+  border: 2px solid #294b31;
+  border-radius: 8px;
+  z-index: 8;
+}
+
+/* Flowing ribbon ends */
+
+.bow-tail-left,
+.bow-tail-right {
+  top: 23px;
+  width: 29px;
+  height: 57px;
+
+  background: linear-gradient(
+    90deg,
+    #325638,
+    #608451,
+    #325638
+  );
+
+  z-index: 5;
+}
+
+.bow-tail-left {
+  left: 80px;
+  transform: rotate(30deg);
+}
+
+.bow-tail-right {
+  right: 80px;
+  transform: rotate(-30deg);
+}
+
+/* Parchment gift tag */
+
+.gift-tag {
+  top: 127px;
+  right: 12px;
+  width: 85px;
+  min-height: 43px;
+  padding: 5px 7px;
+
+  background: #f9ebcd;
+  border: 1px solid #c4a773;
+  border-radius: 3px;
+
+  font-size: 16px;
+  color: #674c32;
+
+  transform: rotate(12deg);
+  box-shadow: 1px 3px 5px #0003;
+}
+
+.gift-tag small {
+  font-size: 11px;
+}
+
+/* Soft shadow beneath the present */
+
+.gift-shadow {
+  bottom: -8px;
+  background: #244c4930;
+  filter: blur(7px);
+}
 <style>
 
 * {
