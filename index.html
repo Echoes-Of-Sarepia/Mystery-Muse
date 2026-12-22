@@ -1615,7 +1615,18 @@ for (let i = 0; i < 45; i++) {
   document.body.appendChild(snow);
 
 }
+if (gift.artistDiscord) {
+  const discord = document.createElement("p");
 
+  discord.textContent = "Discord: @" +
+    gift.artistDiscord.replace(/^@/, "");
+
+  discord.style.cssText =
+    "font-size:13px;color:#697565;margin:-20px 0 25px;";
+
+  document.getElementById("artist")
+    .insertAdjacentElement("afterend", discord);
+}
 </script>
 
 </body>
