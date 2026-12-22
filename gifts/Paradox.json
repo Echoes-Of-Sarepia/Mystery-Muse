@@ -2,7 +2,10 @@
   "recipient": "Paradox",
   "artist": "Carson",
   "artistDiscord": "emptysighs",
-  "artwork": ["paradox", "paradox2"],
+  "artwork": [
+    "paradox",
+    "paradox2"
+  ],
   "message": "TBA",
   "forumLink": ""
 }
