@@ -799,7 +799,35 @@ footer {
     display: none;
   }
 }
+/* Magical golden aura */
 
+.gift-glow {
+  position: absolute;
+  inset: -60px -100px;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 248, 204, 0.95) 0%,
+    rgba(255, 224, 135, 0.65) 25%,
+    rgba(255, 204, 100, 0.25) 45%,
+    transparent 70%
+  );
+
+  pointer-events: none;
+  animation: aura-pulse 3s ease-in-out infinite;
+}
+
+@keyframes aura-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
 </style>
 </head>
 
