@@ -1201,7 +1201,7 @@ const giftId = params.get("gift");
 if (giftId) {
   try {
 
-    if (!/^[a-zA-Z0-9_-]+$/.test(giftId)) {
+    if (!/^[a-zA-Z0-9_.-]+$/.test(giftId)) {
       throw new Error("Invalid gift name.");
     }
 
