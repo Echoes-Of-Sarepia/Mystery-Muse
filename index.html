@@ -1007,7 +1007,91 @@ footer {
 }
 </style>
 </head>
+<audio id="background-music" src="music.mp3" loop preload="auto"></audio>
 
+<button id="music-toggle" type="button">
+  ♫ Enable music
+</button>
+
+<style>
+#music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 50;
+
+  background: #284b38;
+  color: #fff9ec;
+  border: 1px solid #d9bd80;
+  border-radius: 25px;
+
+  padding: 10px 16px;
+  font-family: "Nunito", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+
+  box-shadow: 0 3px 10px #0003;
+}
+
+#music-toggle:hover {
+  background: #3b6848;
+}
+
+@media (max-width: 600px) {
+  #music-toggle {
+    top: auto;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+</style>
+
+<script>
+const music = document.getElementById("background-music");
+const musicToggle = document.getElementById("music-toggle");
+
+music.volume = 0.3;
+
+let musicEnabled = true;
+
+function playMusic() {
+  if (!musicEnabled) return;
+
+  music.play().catch(() => {
+    musicToggle.textContent = "♫ Enable music";
+  });
+}
+
+music.addEventListener("play", () => {
+  musicToggle.textContent = "♫ Music on";
+  musicToggle.setAttribute("aria-pressed", "true");
+});
+
+music.addEventListener("pause", () => {
+  musicToggle.textContent = "♪ Music off";
+  musicToggle.setAttribute("aria-pressed", "false");
+});
+
+playMusic();
+
+document.addEventListener("click", event => {
+  if (event.target.closest("#music-toggle")) return;
+
+  if (musicEnabled && music.paused) {
+    playMusic();
+  }
+});
+
+musicToggle.addEventListener("click", () => {
+  if (music.paused) {
+    musicEnabled = true;
+    playMusic();
+  } else {
+    musicEnabled = false;
+    music.pause();
+  }
+});
+</script>
 <body>
 
 <div class="background" aria-hidden="true"></div>
