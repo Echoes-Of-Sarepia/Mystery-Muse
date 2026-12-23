@@ -2307,5 +2307,115 @@ if (gift.artistDiscord) {
 }
 </script>
 
+<link href="https://fonts.googleapis.com/css2?family=Coming+Soon&family=Sacramento&display=swap" rel="stylesheet">
+
+<style>
+#message {
+  font-family: "Coming Soon", cursive !important;
+  font-size: 18px !important;
+  line-height: 1.8;
+}
+
+#signature {
+  font-family: "Sacramento", cursive !important;
+  font-size: 30px !important;
+}
+
+.mm-letter-paper[hidden],
+.mm-envelope[hidden] {
+  display: none !important;
+}
+</style>
+
+<script>
+(function () {
+
+  function setupEnvelope() {
+
+    const letter = document.getElementById("letter");
+
+    if (!letter) return;
+
+    if (letter.querySelector(".mm-envelope")) return;
+
+    const paper = document.createElement("div");
+
+    paper.className = "mm-letter-paper";
+    paper.hidden = true;
+
+    while (letter.firstChild) {
+      paper.appendChild(letter.firstChild);
+    }
+
+    const envelope = document.createElement("button");
+
+    envelope.type = "button";
+    envelope.className = "mm-envelope";
+
+    envelope.setAttribute(
+      "aria-label",
+      "Open your letter"
+    );
+
+    envelope.innerHTML = `
+      <span class="mm-envelope-back"></span>
+      <span class="mm-letter-preview"></span>
+      <span class="mm-envelope-front"></span>
+      <span class="mm-envelope-bottom"></span>
+      <span class="mm-envelope-flap"></span>
+      <span class="mm-wax-seal">✧</span>
+    `;
+
+    const caption = document.createElement("p");
+
+    caption.className = "mm-envelope-caption";
+    caption.textContent = "A little letter awaits you. Click to open!";
+
+    letter.appendChild(envelope);
+    letter.appendChild(caption);
+    letter.appendChild(paper);
+
+    envelope.addEventListener("click", function () {
+
+      if (envelope.disabled) return;
+
+      envelope.disabled = true;
+      envelope.classList.add("opened");
+
+      caption.textContent = "Opening your letter...";
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      setTimeout(function () {
+
+        envelope.hidden = true;
+        caption.hidden = true;
+        paper.hidden = false;
+
+        paper.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "nearest"
+        });
+
+      }, reducedMotion ? 0 : 1050);
+
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      setupEnvelope
+    );
+  } else {
+    setupEnvelope();
+  }
+
+})();
+</script>
+
 </body>
 </html>
